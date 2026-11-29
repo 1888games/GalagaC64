@@ -57,7 +57,7 @@ ARCADE: {
 		beq CheckRight
 
 		lda #0
-		sta On
+		jsr Pick
 
 	CheckRight:
 
@@ -65,7 +65,7 @@ ARCADE: {
 		beq Draw
 
 		lda #1
-		sta On
+		jsr Pick
 
 	Draw:
 
@@ -77,6 +77,9 @@ ARCADE: {
 
 		lda #TitleColumn
 		sta TextColumn
+
+	// from ScoresPage too, at its own row
+	Text:
 
 		ldx #WHITE
 		lda #TEXT.DIFF_NORMAL
@@ -284,4 +287,101 @@ ARCADE: {
 	}
 
 	.errorif * > $7080, "the arcade rules run into ENDGAME"
+
+
+	// in the gap after the high score tables (nothing writes there)
+	* = ScoresEnd "Arcade Scores Save"
+
+	// from HI_SCORE's initials entry. GALSCORES keeps normal's table first, whichever is picked
+	SaveScores: {
+
+			jsr SwapIfArcade
+			jsr DISK.SAVE
+
+		SwapIfArcade:
+
+			lda On
+			beq Finish
+
+		// swaps the table the game uses with the other difficulty's (OtherScores)
+		Swap:
+
+			ldx #ScoresEnd - OtherScores - 1
+
+		Loop:
+
+			lda FirstInitials, x
+			ldy OtherScores, x
+			sta OtherScores, x
+			tya
+			sta FirstInitials, x
+			dex
+			bpl Loop
+
+		Finish:
+
+			rts
+	}
+
+	.errorif * > $0880, "the arcade's score saving runs into the modules"
+
+
+	// in the gap before the demo map (nothing writes there)
+	* = $5853 "Arcade Scores"
+
+	.label PageRow = 21
+
+	// from TitleControls, A = the difficulty the stick picks. Each difficulty keeps its own
+	// high score table, so a change swaps them and shows the other's best score. Leaves y = 1
+	// (port 2) for TitleControls
+	Pick: {
+
+			cmp On
+			beq Finish
+
+			sta On
+
+			jsr SaveScores.Swap
+			jsr MAIN.LoadScores.SetBest
+
+			lda TITLE.Mode
+			beq Done
+
+			// the other best may have fewer digits
+			ldy #7
+			lda #0
+
+		Clear:
+
+			sta SCREEN_RAM + 95, y
+			dey
+			bpl Clear
+
+			jsr SCORE.DrawBestTitle
+
+		Done:
+
+			ldy #1
+
+		Finish:
+
+			rts
+	}
+
+
+	// from HI_SCORE.Show for the table on its own: clears the screen and says whose table it is
+	ScoresPage: {
+
+		jsr UTILITY.ClearScreen
+
+		lda #PageRow
+		sta TextRow
+
+		lda #TitleColumn
+		sta TextColumn
+
+		jmp TitleControls.Text
+	}
+
+	.errorif * > $5900, "the arcade's score tables code runs into the demo map"
 }

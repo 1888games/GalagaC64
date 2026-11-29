@@ -65,7 +65,7 @@ HI_SCORE:  {
 			lda Mode
 			bne EnterMode
 
-			jsr UTILITY.ClearScreen
+			jsr ARCADE.ScoresPage
 			jmp NoMusic
 
 		EnterMode:
@@ -893,7 +893,7 @@ HI_SCORE:  {
 	            sta $d404+7 
 	            sta $d404+14 
 
-				jsr DISK.SAVE	
+				jsr ARCADE.SaveScores
 
 				lda #0
 				sta VIC.SPRITE_ENABLE

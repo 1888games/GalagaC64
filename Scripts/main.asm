@@ -165,6 +165,9 @@ MAIN: {
 
 		jsr DISK.LOAD
 
+	// from ARCADE.Pick too, once it has swapped in the other difficulty's table
+	SetBest:
+
 		lda LowByte
 		sta SCORE.Best + 0
 
@@ -712,6 +715,18 @@ MAIN: {
 		HiByte:				.byte $07, $05, $03, $02, $01
 		MedByte:			.byte $50, $00, $00, $00, $00
 		LowByte:			.byte $00, $00, $00, $00, $00
+
+		// the other difficulty's table, laid out as the one above. ARCADE.Pick swaps the two,
+		// so the game always uses the one above. GALSCORES keeps normal's table first, so a
+		// v1.09 file (normal's table only) still loads
+		OtherScores:		.text "acnse"
+							.text "roiaa"
+							.text "lrcmk"
+							.byte $00, $00, $00, $00, $00
+							.byte $07, $05, $03, $02, $01
+							.byte $50, $00, $00, $00, $00
+							.byte $00, $00, $00, $00, $00
+		ScoresEnd:
 
 * = $a400 "Game ZP Backup"
 	
