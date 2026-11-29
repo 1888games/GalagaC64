@@ -71,10 +71,12 @@ PERFECT_V0 = ('E-5:25 r:5 E-5:5 r:5 E-5:15 r:5 D-5:35 r:5 D-5:35 r:5 D-5:15 r:5 
               'A-5:5 r:5 A-5:15 r:5 A-5:15 r:5 A-5:15 r:5')
 PERFECT_V1 = ('C-4:10 E-4:10 G-4:10 C-5:10 ' * 8 +
               'C#5:5 r:5 C#5:5 r:15 C#5:5 r:5 C#5:15 r:5 D#6:5 r:5 D#6:5 r:15 D#6:5 r:5 D#6:15 r:5 '
-              'D#6:15 r:5 D#6:15 r:5 F-4:10 A-4:10 C-5:10 F-5:10 F-5:10 C-5:10 A-4:10 F-4:10')
+              'D#6:15 r:5 D#6:15 r:5 F-4:10 A-4:10 C-5:10 F-5:10 F-5:10 C-5:10 A-4:10 F-4:10 r:20')
+# The arcade's voice falls silent when its last note ends: the closing rests key it off, as
+# the legato instruments otherwise hold that note until the next tune starts
 PERFECT_V2 = ('C-4:40 G-3:40 ' * 4 +
               'G#3:5 r:5 G#3:5 r:15 G#3:5 r:5 G#3:15 r:5 A#3:5 r:5 A#3:5 r:15 A#3:5 r:5 A#3:15 r:5 '
-              'A#3:15 r:5 A#3:15 r:5 F-5:40 C-5:20 F-4:20')
+              'A#3:15 r:5 A#3:15 r:5 F-5:40 C-5:20 F-4:20 r:20')
 
 HISCORE1_V0 = ('F#5:10 D-5:10 B-4:10 G-4:10 ' * 6 +
                'F#5:10 r:10 D-5:10 E-5:10 B-4:10 D-5:10 A-4:10 B-4:10 ' +

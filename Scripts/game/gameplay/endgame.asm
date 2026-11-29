@@ -481,7 +481,7 @@ ENDGAME: {
 
 
 	// in the gap after the music (nothing writes there)
-	* = $6bbd "Endgame Reloads"
+	* = sid.location + sid.size "Endgame Reloads"
 
 	// the red's (d_08CD), 3 a row by parameter 2, then the yellow's (d_08EB) by parameter 3
 	ShipTimes:	.byte 9, 7, 5,  8, 6, 4,  7, 5, 4,  6, 4, 3,  5, 3, 3
